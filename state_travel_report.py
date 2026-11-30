@@ -22,3 +22,7 @@ states_url = "https://state-data-api.proxy.beeceptor.com/state-details"
 
 # Travel API: State name, attraction, and average trip cost
 travel_url = "https://state-data-api.proxy.beeceptor.com/state-travel-data"
+
+# Testing API variables
+print("States API:", states_url)
+print("Travel API:", travel_url)
