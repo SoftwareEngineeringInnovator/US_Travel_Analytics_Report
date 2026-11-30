@@ -39,3 +39,6 @@ states_data = json.loads(states_response.text)
 # Verify the type and structure of the data.
 print("States data type:", type(states_data))
 print("States data preview:", str(states_data)[:500])
+
+# Count the number of states retrieved.
+print("Total states retrieved:", len(states_data))
