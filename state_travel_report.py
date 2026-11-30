@@ -26,3 +26,9 @@ travel_url = "https://state-data-api.proxy.beeceptor.com/state-travel-data"
 # Testing API variables
 print("States API:", states_url)
 print("Travel API:", travel_url)
+
+# 3. Send a GET request to the States API.
+states_response = requests.get(states_url, timeout=10)
+
+# Check the HTTP response status code.
+print("States API status code:", states_response.status_code)
