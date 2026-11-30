@@ -11,4 +11,6 @@
 # PART 1: Data Retrieval
 
 # 1. Import the necessary Python modules.
-
+import requests
+import json
+from openpyxl import Workbook
