@@ -14,3 +14,11 @@
 import requests
 import json
 from openpyxl import Workbook
+
+# 2. Define the API URLs.
+
+# States API: State name, region, and population
+states_url = "https://state-data-api.proxy.beeceptor.com/state-details"
+
+# Travel API: State name, attraction, and average trip cost
+travel_url = "https://state-data-api.proxy.beeceptor.com/state-travel-data"
