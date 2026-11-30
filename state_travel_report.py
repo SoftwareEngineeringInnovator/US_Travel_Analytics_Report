@@ -32,3 +32,10 @@ states_response = requests.get(states_url, timeout=10)
 
 # Check the HTTP response status code.
 print("States API status code:", states_response.status_code)
+
+# 4. Convert the States API JSON response into Python data.
+states_data = json.loads(states_response.text)
+
+# Verify the type and structure of the data.
+print("States data type:", type(states_data))
+print("States data preview:", str(states_data)[:500])
