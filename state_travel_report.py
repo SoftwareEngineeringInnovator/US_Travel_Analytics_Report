@@ -42,3 +42,9 @@ print("States data preview:", str(states_data)[:500])
 
 # Count the number of states retrieved.
 print("Total states retrieved:", len(states_data))
+
+# 5. Send a GET request to the Travel API.
+travel_response = requests.get(travel_url, timeout=10)
+
+# Check the HTTP response status code.
+print("Travel API status code:", travel_response.status_code)
