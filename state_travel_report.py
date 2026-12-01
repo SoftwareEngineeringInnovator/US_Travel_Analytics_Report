@@ -93,3 +93,6 @@ for state_info in states_data:
 
 # Count the number of states combined
 print("Total States Combined", len(combined_data))
+
+# Verify the structure of the combined dataset
+print("First combined state:", combined_data[0])
