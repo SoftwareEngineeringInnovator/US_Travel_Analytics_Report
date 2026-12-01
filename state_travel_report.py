@@ -58,3 +58,12 @@ print("Travel data preview:", str(travel_data)[:500])
 
 # Count the number of travel records.
 print("Total travel records retrieved:", len(travel_data))
+
+# PART 2: Data Integration
+
+# 1. Verify the shared state identifier in both datasets.
+print("First state from States API:", states_data[0]["state"])
+print("First state from Travel API:", travel_data[0]["state"])
+
+# Check that both state names match.
+print("State names match:", states_data[0]["state"] == travel_data[0]["state"])
