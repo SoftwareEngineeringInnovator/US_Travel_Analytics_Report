@@ -112,7 +112,7 @@ def classify_trip_cost(average_trip_cost):
         return "Luxury"
 
 
-# Add a travel category to each combined state.
+# Add a travel category to each combined state
 for state in combined_data:
     state["travel_category"] = classify_trip_cost(state["average_trip_cost"])
 
@@ -127,14 +127,29 @@ print("Cost 1500:", classify_trip_cost(1500))
 
 # PART 4: Excel Report - Travel Destinations
 
-# 1. Create a new Excel workbook.
+# 1. Create a new Excel workbook
 wb = Workbook()
 
-# 2. Select the active worksheet.
+# 2. Select the active worksheet
 ws = wb.active
 
-# 3. Rename the worksheet.
+# 3. Rename the worksheet
 ws.title = "Travel Destinations"
 
-# Verify the worksheet name.
+# Verify the worksheet name
 print("Worksheet name:", ws.title)
+
+# 4. Add the required column headers
+headers = [
+    "State",
+    "Region",
+    "Population",
+    "Top Attraction",
+    "Average Trip Cost",
+    "Travel Category"
+]
+
+ws.append(headers)
+
+# Verify the column headings.
+print("Excel headers:", list(ws.values)[0])
