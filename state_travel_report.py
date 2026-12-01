@@ -75,5 +75,21 @@ combined_data = []
 for state_info in states_data:
     for travel_info in travel_data:
         if state_info["state"] == travel_info["state"]:
-            print("Matched state:", state_info["state"])
+
+            # Create a dictionary with information from both APIs
+            combined_state = {
+                "state": state_info["state"],
+                "region": state_info["region"],
+                "population": state_info["population"],
+                "top_attraction": travel_info["top_attraction"],
+                "average_trip_cost": travel_info["average_trip_cost"]
+            }
+
+            # Add combined dictionary
+            combined_data.append(combined_state)
+
+            print("Matched State:", state_info["state"])
             break
+
+# Count the number of states combined
+print("Total States Combined", len(combined_data))
