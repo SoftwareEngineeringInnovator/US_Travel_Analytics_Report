@@ -191,3 +191,27 @@ summary_ws.append(summary_headers)
 
 # Verify the Regional Summary headers.
 print("Regional Summary headers:", list(summary_ws.values)[0])
+
+# 3. Create a function to calculate regional statistics
+def calculate_region_summary(combined_data, region_name):
+    state_count = 0
+    total_population = 0
+    total_trip_cost = 0
+
+    # Loop through all combined state records
+    for state in combined_data:
+        if state["region"] == region_name:
+            state_count = state_count + 1
+            total_population = total_population + state["population"]
+            total_trip_cost = total_trip_cost + state["average_trip_cost"]
+
+    # Calculate the average trip cost for the region
+    if state_count > 0:
+        average_trip_cost = round(total_trip_cost / state_count, 2)
+    else:
+        average_trip_cost = 0
+
+    return state_count, total_population, average_trip_cost
+
+# Test the function using the South region
+print("South region summary:", calculate_region_summary(combined_data, "South"))
