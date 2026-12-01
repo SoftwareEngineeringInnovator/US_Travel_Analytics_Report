@@ -10,7 +10,7 @@
 
 # PART 1: Data Retrieval
 
-# 1. Import the necessary Python modules.
+# 1. Import the necessary Python modules
 import requests
 import json
 from openpyxl import Workbook
@@ -27,43 +27,46 @@ travel_url = "https://state-data-api.proxy.beeceptor.com/state-travel-data"
 print("States API:", states_url)
 print("Travel API:", travel_url)
 
-# 3. Send a GET request to the States API.
+# 3. Send a GET request to the States API
 states_response = requests.get(states_url, timeout=10)
 
 # Check the HTTP response status code.
 print("States API status code:", states_response.status_code)
 
-# 4. Convert the States API JSON response into Python data.
+# 4. Convert the States API JSON response into Python data
 states_data = json.loads(states_response.text)
 
-# Verify the type and structure of the data.
+# Verify the type and structure of the data
 print("States data type:", type(states_data))
 print("States data preview:", str(states_data)[:500])
 
-# Count the number of states retrieved.
+# Count the number of states retrieved
 print("Total states retrieved:", len(states_data))
 
-# 5. Send a GET request to the Travel API.
+# 5. Send a GET request to the Travel API
 travel_response = requests.get(travel_url, timeout=10)
 
-# Check the HTTP response status code.
+# Check the HTTP response status code
 print("Travel API status code:", travel_response.status_code)
 
-# 6. Deserialize the Travel API JSON response.
+# 6. Deserialize the Travel API JSON response
 travel_data = json.loads(travel_response.text)
 
-# Verify the data type and examine its structure.
+# Verify the data type and examine its structure
 print("Travel data type:", type(travel_data))
 print("Travel data preview:", str(travel_data)[:500])
 
-# Count the number of travel records.
+# Count the number of travel records
 print("Total travel records retrieved:", len(travel_data))
 
 # PART 2: Data Integration
 
-# 1. Verify the shared state identifier in both datasets.
+# 1. Verify the shared state identifier in both datasets
 print("First state from States API:", states_data[0]["state"])
 print("First state from Travel API:", travel_data[0]["state"])
 
-# Check that both state names match.
+# Check that both state names match
 print("State names match:", states_data[0]["state"] == travel_data[0]["state"])
+
+# 2. Create an empty list to store the combined data
+combined_data = []
