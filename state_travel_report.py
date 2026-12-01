@@ -170,3 +170,11 @@ print("Total Excel rows:", ws.max_row)
 
 # Verify the number of state records, excluding the header
 print("Total states in Excel:", ws.max_row - 1)
+
+# PART 5: Excel Report - Regional Summary
+
+# 1. Create the Regional Summary worksheet
+summary_ws = wb.create_sheet("Regional Summary")
+
+# Verify the worksheet names
+print("Workbook worksheets:", wb.sheetnames)
