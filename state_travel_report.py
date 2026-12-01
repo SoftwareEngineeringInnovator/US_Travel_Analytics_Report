@@ -215,3 +215,21 @@ def calculate_region_summary(combined_data, region_name):
 
 # Test the function using the South region
 print("South region summary:", calculate_region_summary(combined_data, "South"))
+
+# 4. Add the regional statistics to the Excel worksheet
+
+regions = ["Midwest", "West", "South", "Northeast"]
+
+for region in regions:
+    state_count, total_population, average_trip_cost = calculate_region_summary(combined_data, region)
+
+    summary_ws.append([
+        region,
+        state_count,
+        total_population,
+        average_trip_cost
+    ])
+
+# Verify all Regional Summary worksheet rows
+for row in summary_ws.iter_rows(values_only=True):
+    print(row)
