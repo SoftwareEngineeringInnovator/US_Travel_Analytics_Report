@@ -96,3 +96,6 @@ print("Total States Combined", len(combined_data))
 
 # Verify the structure of the combined dataset
 print("First combined state:", combined_data[0])
+
+# Verify the fields in the first combined dictionary
+print("Combined data keys:", list(combined_data[0].keys()))
