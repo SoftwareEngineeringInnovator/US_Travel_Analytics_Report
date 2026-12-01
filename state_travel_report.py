@@ -102,7 +102,7 @@ print("Combined data keys:", list(combined_data[0].keys()))
 
 # PART 3: Travel Cost Classification
 
-# Create a function to classify the average trip cost.
+# Create a function to classify the average trip cost
 def classify_trip_cost(average_trip_cost):
     if average_trip_cost < 750:
         return "Budget-Friendly"
@@ -110,3 +110,17 @@ def classify_trip_cost(average_trip_cost):
         return "Moderate"
     else:
         return "Luxury"
+
+
+# Add a travel category to each combined state.
+for state in combined_data:
+    state["travel_category"] = classify_trip_cost(state["average_trip_cost"])
+
+# Verify the first updated state.
+print("First classified state:", combined_data[0])
+
+# Test the travel cost classification function
+print("Cost 749:", classify_trip_cost(749))
+print("Cost 750:", classify_trip_cost(750))
+print("Cost 1499:", classify_trip_cost(1499))
+print("Cost 1500:", classify_trip_cost(1500))
