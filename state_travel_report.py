@@ -124,3 +124,17 @@ print("Cost 749:", classify_trip_cost(749))
 print("Cost 750:", classify_trip_cost(750))
 print("Cost 1499:", classify_trip_cost(1499))
 print("Cost 1500:", classify_trip_cost(1500))
+
+# PART 4: Excel Report - Travel Destinations
+
+# 1. Create a new Excel workbook.
+wb = Workbook()
+
+# 2. Select the active worksheet.
+ws = wb.active
+
+# 3. Rename the worksheet.
+ws.title = "Travel Destinations"
+
+# Verify the worksheet name.
+print("Worksheet name:", ws.title)
