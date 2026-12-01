@@ -1,4 +1,3 @@
-
 # Week 4 - Individual Project
 # U.S. Travel Analytics Report
 
@@ -15,7 +14,7 @@ import requests
 import json
 from openpyxl import Workbook
 
-# 2. Define the API URLs.
+# 2. Define the API URLs
 
 # States API: State name, region, and population
 states_url = "https://state-data-api.proxy.beeceptor.com/state-details"
@@ -111,7 +110,6 @@ def classify_trip_cost(average_trip_cost):
     else:
         return "Luxury"
 
-
 # Add a travel category to each combined state
 for state in combined_data:
     state["travel_category"] = classify_trip_cost(state["average_trip_cost"])
@@ -179,7 +177,7 @@ summary_ws = wb.create_sheet("Regional Summary")
 # Verify the worksheet names
 print("Workbook worksheets:", wb.sheetnames)
 
-# 2. Add the Regional Summary column headers.
+# 2. Add the Regional Summary column headers
 summary_headers = [
     "Region",
     "Number of States",
@@ -189,7 +187,7 @@ summary_headers = [
 
 summary_ws.append(summary_headers)
 
-# Verify the Regional Summary headers.
+# Verify the Regional Summary headers
 print("Regional Summary headers:", list(summary_ws.values)[0])
 
 # 3. Create a function to calculate regional statistics
@@ -233,3 +231,13 @@ for region in regions:
 # Verify all Regional Summary worksheet rows
 for row in summary_ws.iter_rows(values_only=True):
     print(row)
+
+# PART 6: Final Report and Program Output
+
+# Save the completed Excel workbook.
+wb.save("state_travel_report.xlsx")
+
+# Display the required confirmation information.
+print("\nState Travel Report successfully created!")
+print("Total States Processed:", len(combined_data))
+print("File Name: state_travel_report.xlsx")
