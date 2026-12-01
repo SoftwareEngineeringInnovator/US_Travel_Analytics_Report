@@ -232,12 +232,46 @@ for region in regions:
 for row in summary_ws.iter_rows(values_only=True):
     print(row)
 
+# BONUS: Budget-Friendly Destinations
+
+# 1. Create the bonus worksheet
+budget_ws = wb.create_sheet("Budget-Friendly Destinations")
+
+# Verify the workbook worksheets
+print("Workbook worksheets:", wb.sheetnames)
+
+# 2. Add the Budget-Friendly Destinations headers
+budget_headers = [
+    "State",
+    "Region",
+    "Top Attraction",
+    "Average Trip Cost"
+]
+
+budget_ws.append(budget_headers)
+
+# Verify the bonus worksheet headers
+print("Budget-Friendly headers:", list(budget_ws.values)[0])
+
+# 3. Add only Budget-Friendly destinations
+for state in combined_data:
+    if state["travel_category"] == "Budget-Friendly":
+        budget_ws.append([
+            state["state"],
+            state["region"],
+            state["top_attraction"],
+            state["average_trip_cost"]
+        ])
+
+# Verify the number of Budget-Friendly destinations
+print("Budget-Friendly destinations:", budget_ws.max_row - 1)
+
 # PART 6: Final Report and Program Output
 
-# Save the completed Excel workbook.
+# Save the completed Excel workbook
 wb.save("state_travel_report.xlsx")
 
-# Display the required confirmation information.
+# Display the required confirmation information
 print("\nState Travel Report successfully created!")
 print("Total States Processed:", len(combined_data))
 print("File Name: state_travel_report.xlsx")
