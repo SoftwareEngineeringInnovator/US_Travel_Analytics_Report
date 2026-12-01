@@ -48,3 +48,13 @@ travel_response = requests.get(travel_url, timeout=10)
 
 # Check the HTTP response status code.
 print("Travel API status code:", travel_response.status_code)
+
+# 6. Deserialize the Travel API JSON response.
+travel_data = json.loads(travel_response.text)
+
+# Verify the data type and examine its structure.
+print("Travel data type:", type(travel_data))
+print("Travel data preview:", str(travel_data)[:500])
+
+# Count the number of travel records.
+print("Total travel records retrieved:", len(travel_data))
