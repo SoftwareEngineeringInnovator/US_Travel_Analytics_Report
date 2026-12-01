@@ -151,5 +151,22 @@ headers = [
 
 ws.append(headers)
 
-# Verify the column headings.
+# Verify the column headings
 print("Excel headers:", list(ws.values)[0])
+
+# 5. Add the combined state information to Excel
+for state in combined_data:
+    ws.append([
+        state["state"],
+        state["region"],
+        state["population"],
+        state["top_attraction"],
+        state["average_trip_cost"],
+        state["travel_category"]
+    ])
+
+# Verify the number of rows in the worksheet
+print("Total Excel rows:", ws.max_row)
+
+# Verify the number of state records, excluding the header
+print("Total states in Excel:", ws.max_row - 1)
