@@ -178,3 +178,16 @@ summary_ws = wb.create_sheet("Regional Summary")
 
 # Verify the worksheet names
 print("Workbook worksheets:", wb.sheetnames)
+
+# 2. Add the Regional Summary column headers.
+summary_headers = [
+    "Region",
+    "Number of States",
+    "Total Population",
+    "Average Trip Cost"
+]
+
+summary_ws.append(summary_headers)
+
+# Verify the Regional Summary headers.
+print("Regional Summary headers:", list(summary_ws.values)[0])
