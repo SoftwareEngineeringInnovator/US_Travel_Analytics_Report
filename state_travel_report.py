@@ -99,3 +99,14 @@ print("First combined state:", combined_data[0])
 
 # Verify the fields in the first combined dictionary
 print("Combined data keys:", list(combined_data[0].keys()))
+
+# PART 3: Travel Cost Classification
+
+# Create a function to classify the average trip cost.
+def classify_trip_cost(average_trip_cost):
+    if average_trip_cost < 750:
+        return "Budget-Friendly"
+    elif average_trip_cost < 1500:
+        return "Moderate"
+    else:
+        return "Luxury"
