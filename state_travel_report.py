@@ -70,3 +70,10 @@ print("State names match:", states_data[0]["state"] == travel_data[0]["state"])
 
 # 2. Create an empty list to store the combined data
 combined_data = []
+
+# 3. Match state records using nested for loops
+for state_info in states_data:
+    for travel_info in travel_data:
+        if state_info["state"] == travel_info["state"]:
+            print("Matched state:", state_info["state"])
+            break
